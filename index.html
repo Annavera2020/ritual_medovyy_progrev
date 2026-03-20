@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Медовый прогрев — Книга ритуалов</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --amber-d:  #78350F;
+  --amber-m:  #B45309;
+  --amber:    #D97706;
+  --amber-l:  #FEF3C7;
+  --amber-pale:#FFFBEB;
+  --honey:    #F59E0B;
+  --honey-l:  #FDE68A;
+  --warm:     #FDF6EC;
+  --warm-d:   #F5ECD8;
+  --gold:     #B5924C;
+  --gold-l:   #F0E4CC;
+  --cream:    #FAFAF7;
+  --dark:     #1A1A1A;
+  --muted:    #4A5568;
+  --forest:   #1B4332;
+  --sage:     #52B788;
+  --mint:     #D8F3DC;
+}
+
+body {
+  font-family: 'EB Garamond', Georgia, serif;
+  background: #3A2A10;
+  color: var(--dark);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.book {
+  width: 210mm;
+  display: flex;
+  flex-direction: column;
+}
+
+.page {
+  width: 210mm;
+  min-height: 297mm;
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+  background: var(--cream);
+}
+
+@media print {
+  body { background: white; padding: 0; }
+  .book { width: 100%; }
+  .page { margin: 0; page-break-after: always; }
+  .page:last-child { page-break-after: avoid; }
+}
+
+/* ── PAGE 1: COVER ─────────────────────────── */
+.cover {
+  background: var(--amber-d);
+  min-height: 297mm;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Honeycomb-like decorative rings */
+.cover::before {
+  content: '';
+  position: absolute;
+  width: 140mm; height: 140mm;
+  border-radius: 50%;
+  border: 1px solid rgba(245,158,11,.1);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -60%);
+}
+.cover::after {
+  content: '';
+  position: absolute;
+  width: 100mm; height: 100mm;
+  border-radius: 50%;
+  border: 1px solid rgba(245,158,11,.15);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -60%);
+}
+
+.cover-glow {
+  position: absolute;
+  width: 80mm; height: 80mm;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,158,11,.12) 0%, transparent 70%);
+  top: 30%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cover-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20mm 18mm 10mm;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.cover-series {
+  font-family: 'Inter', sans-serif;
+  font-size: 8pt;
+  font-weight: 500;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--honey);
+  margin-bottom: 8mm;
+}
+
+.cover-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 80pt;
+  font-weight: 700;
+  color: rgba(245,158,11,.1);
+  line-height: 1;
+  position: absolute;
+  top: 28mm;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 0;
+}
+
+.cover-icon {
+  font-size: 36pt;
+  margin-bottom: 4mm;
+}
+
+.cover-divider-top {
+  width: 20mm;
+  height: 1px;
+  background: var(--honey);
+  margin: 0 auto 8mm;
+}
+
+.cover h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36pt;
+  font-weight: 700;
+  color: white;
+  line-height: 1.1;
+  margin-bottom: 3mm;
+}
+
+.cover-subtitle {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 13pt;
+  color: var(--honey);
+  margin-bottom: 8mm;
+}
+
+.cover-divider {
+  width: 30mm;
+  height: 1px;
+  background: rgba(245,158,11,.35);
+  margin: 0 auto 8mm;
+}
+
+.cover-epigraph {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 11pt;
+  color: rgba(255,255,255,.5);
+  max-width: 120mm;
+  line-height: 1.75;
+  text-align: center;
+}
+
+.cover-props {
+  display: flex;
+  justify-content: center;
+  gap: 10mm;
+  margin-top: 10mm;
+}
+
+.cover-prop { text-align: center; }
+.cover-prop-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 14pt;
+  font-weight: 600;
+  color: white;
+  display: block;
+  margin-bottom: 1mm;
+}
+.cover-prop-lbl {
+  font-family: 'Inter', sans-serif;
+  font-size: 7pt;
+  color: rgba(255,255,255,.35);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+.cover-prop-sep {
+  width: 1px;
+  background: rgba(245,158,11,.2);
+  align-self: stretch;
+}
+
+.cover-bottom {
+  padding: 8mm 18mm;
+  border-top: 1px solid rgba(245,158,11,.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.cover-hotel {
+  font-family: 'Inter', sans-serif;
+  font-size: 8pt;
+  color: rgba(255,255,255,.25);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.cover-page-num {
+  font-family: 'Inter', sans-serif;
+  font-size: 8pt;
+  color: rgba(255,255,255,.2);
+}
+
+/* ── SHARED INNER PAGE ELEMENTS ─────────────── */
+.story-header {
+  padding: 14mm 18mm 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.story-chapter {
+  font-family: 'Inter', sans-serif;
+  font-size: 7.5pt;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.story-page-num {
+  font-family: 'Inter', sans-serif;
+  font-size: 8pt;
+  color: #BBBBBB;
+}
+
+.story-body {
+  padding: 10mm 22mm;
+}
+
+.dropcap {
+  float: left;
+  font-family: 'Playfair Display', serif;
+  font-size: 64pt;
+  font-weight: 700;
+  line-height: .78;
+  color: var(--amber-m);
+  padding-right: 4mm;
+  padding-top: 1mm;
+}
+
+.story-section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20pt;
+  font-weight: 600;
+  color: var(--amber-d);
+  margin-bottom: 2mm;
+  line-height: 1.2;
+}
+
+.story-section-italic {
+  font-style: italic;
+  color: var(--amber);
+  font-size: 11pt;
+  margin-bottom: 5mm;
+}
+
+p.story-p {
+  font-size: 10.5pt;
+  line-height: 1.75;
+  color: var(--dark);
+  margin-bottom: 4mm;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.story-pull-quote {
+  margin: 6mm 0;
+  padding: 5mm 8mm;
+  border-left: 3px solid var(--honey);
+  background: var(--amber-l);
+  border-radius: 0 3mm 3mm 0;
+}
+
+.story-pull-quote p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 11.5pt;
+  color: var(--amber-d);
+  line-height: 1.65;
+}
+
+.story-pull-quote cite {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 7.5pt;
+  color: var(--amber);
+  margin-top: 2mm;
+  letter-spacing: .05em;
+}
+
+.ornament {
+  text-align: center;
+  color: var(--honey);
+  font-size: 14pt;
+  margin: 5mm 0;
+  opacity: .5;
+  letter-spacing: 4mm;
+}
+
+.story-footer {
+  padding: 5mm 18mm 6mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #E8E0D0;
+}
+
+.footer-series {
+  font-family: 'Inter', sans-serif;
+  font-size: 7.5pt;
+  color: #BBBBBB;
+  letter-spacing: .08em;
+}
+
+/* ── PAGE 3: ОЩУЩЕНИЯ ─────────────────────── */
+.feel-page {
+  background: var(--warm);
+  min-height: 297mm;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.feel-page-header {
+  background: var(--amber-d);
+  padding: 8mm 18mm;
+}
+
+.feel-page-chapter {
+  font-family: 'Inter', sans-serif;
+  font-size: 7.5pt;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.35);
+  margin-bottom: 1mm;
+}
+
+.feel-page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22pt;
+  color: white;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.feel-page-title em {
+  color: var(--honey);
+  font-style: italic;
+}
+
+.feel-body {
+  padding: 8mm 18mm;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 14mm;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 5.5mm;
+  top: 3mm;
+  bottom: 3mm;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--amber), rgba(213,119,6,.1));
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 5.5mm;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -14mm;
+  top: 1mm;
+  width: 11mm;
+  height: 11mm;
+  border-radius: 50%;
+  background: var(--amber-d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 7pt;
+  font-weight: 600;
+  color: white;
+}
+
+.timeline-time {
+  font-family: 'Inter', sans-serif;
+  font-size: 7.5pt;
+  font-weight: 500;
+  color: var(--amber);
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  margin-bottom: 1mm;
+}
+
+.timeline-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 13pt;
+  font-weight: 600;
+  color: var(--amber-d);
+  margin-bottom: 1.5mm;
+}
+
+.timeline-desc {
+  font-family: 'EB Garamond', serif;
+  font-size: 10pt;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.feel-aside {
+  margin-top: 5mm;
+  padding: 5mm 6mm;
+  background: white;
+  border-radius: 4mm;
+  border: 1px solid var(--honey-l);
+}
+
+.feel-aside-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 7.5pt;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 3mm;
+}
+
+.feel-aside-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3mm;
+}
+
+.feel-aside-item {
+  display: flex;
+  gap: 2mm;
+  align-items: flex-start;
+}
+
+.feel-aside-icon {
+  font-size: 10pt;
+  flex-shrink: 0;
+  color: var(--amber);
+  margin-top: 1px;
+}
+
+.feel-aside-text {
+  font-family: 'EB Garamond', serif;
+  font-size: 9.5pt;
+  line-height: 1.5;
+  color: var(--dark);
+}
+
+/* ── PAGE 4: ПОЛЬЗА + ПРИГЛАШЕНИЕ ─────────── */
+.benefit-page {
+  background: var(--cream);
+  min-height: 297mm;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.benefit-header {
+  padding: 14mm 18mm 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.benefit-body {
+  padding: 8mm 22mm;
+}
+
+.benefit-intro {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 13pt;
+  color: var(--amber-d);
+  line-height: 1.65;
+  margin-bottom: 5mm;
+  text-align: center;
+  padding: 0 5mm;
+}
+
+/* Warning: allergy */
+.allergy-note {
+  background: var(--amber-l);
+  border: 1px solid var(--honey-l);
+  border-left: 3px solid var(--amber);
+  border-radius: 0 3mm 3mm 0;
+  padding: 3.5mm 5mm;
+  margin-bottom: 5mm;
+  display: flex;
+  gap: 3mm;
+  align-items: flex-start;
+}
+
+.allergy-note-icon { font-size: 12pt; flex-shrink: 0; margin-top: 1px; }
+.allergy-note-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 8pt;
+  font-weight: 600;
+  color: var(--amber-d);
+  margin-bottom: 1mm;
+}
+.allergy-note-text {
+  font-family: 'EB Garamond', serif;
+  font-size: 9.5pt;
+  color: var(--amber-d);
+  line-height: 1.5;
+}
+
+.benefit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3mm;
+  margin-bottom: 5mm;
+}
+
+.benefit-card {
+  background: var(--warm);
+  border-radius: 3mm;
+  padding: 5mm;
+  border-top: 3px solid var(--honey-l);
+}
+
+.benefit-card-icon { font-size: 16pt; margin-bottom: 2mm; }
+.benefit-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 10.5pt;
+  font-weight: 600;
+  color: var(--amber-d);
+  margin-bottom: 1.5mm;
+}
+.benefit-card-text {
+  font-family: 'EB Garamond', serif;
+  font-size: 9.5pt;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.benefit-poem {
+  background: var(--amber-d);
+  border-radius: 4mm;
+  padding: 7mm 10mm;
+  margin-bottom: 5mm;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.benefit-poem::before {
+  content: '';
+  position: absolute;
+  width: 50mm; height: 50mm;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,158,11,.1) 0%, transparent 70%);
+  right: -10mm; top: -10mm;
+}
+
+.benefit-poem p {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 11pt;
+  color: rgba(255,255,255,.85);
+  line-height: 1.8;
+  position: relative;
+}
+
+.benefit-poem cite {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 7.5pt;
+  color: var(--honey);
+  margin-top: 3mm;
+  letter-spacing: .08em;
+  position: relative;
+}
+
+.invitation {
+  background: linear-gradient(135deg, var(--amber-d) 0%, var(--amber-m) 100%);
+  border-radius: 5mm;
+  padding: 7mm 10mm;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.invitation::before {
+  content: '';
+  position: absolute;
+  width: 60mm; height: 60mm;
+  border-radius: 50%;
+  border: 1px solid rgba(245,158,11,.15);
+  right: -15mm; top: -15mm;
+}
+
+.invitation-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 17pt;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 2mm;
+  position: relative;
+}
+
+.invitation-subtitle {
+  font-family: 'EB Garamond', serif;
+  font-style: italic;
+  font-size: 11pt;
+  color: var(--honey);
+  margin-bottom: 4mm;
+  position: relative;
+}
+
+.invitation-details {
+  display: flex;
+  justify-content: center;
+  gap: 8mm;
+  margin-bottom: 4mm;
+  position: relative;
+}
+
+.inv-detail { text-align: center; }
+.inv-detail-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 13pt;
+  font-weight: 600;
+  color: white;
+  display: block;
+}
+.inv-detail-lbl {
+  font-family: 'Inter', sans-serif;
+  font-size: 7pt;
+  color: rgba(255,255,255,.4);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.inv-sep {
+  width: 1px;
+  background: rgba(245,158,11,.25);
+  align-self: stretch;
+}
+
+.invitation-cta {
+  font-family: 'Inter', sans-serif;
+  font-size: 8.5pt;
+  color: rgba(255,255,255,.6);
+  position: relative;
+}
+.invitation-cta strong { color: var(--honey); }
+</style>
+</head>
+<body>
+<div class="book">
+
+<!-- ══════════════════════════════════════════ -->
+<!-- СТРАНИЦА 1: ОБЛОЖКА                       -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page">
+<div class="cover">
+  <div class="cover-glow"></div>
+  <div class="cover-main">
+    <div class="cover-num">02</div>
+    <div class="cover-series">Книга ритуалов · Ритуал второй</div>
+    <div class="cover-icon">🍯</div>
+    <div class="cover-divider-top"></div>
+    <h1>Медовый<br>прогрев</h1>
+    <div class="cover-subtitle">Древний обряд красоты</div>
+    <div class="cover-divider"></div>
+    <p class="cover-epigraph">«Мёд — это солнечный свет, который пчела<br>собирала всё лето, цветок за цветком.<br>В бане он отдаёт всё это коже.»</p>
+    <div class="cover-props">
+      <div class="cover-prop">
+        <span class="cover-prop-val">90</span>
+        <span class="cover-prop-lbl">минут</span>
+      </div>
+      <div class="cover-prop-sep"></div>
+      <div class="cover-prop">
+        <span class="cover-prop-val">II</span>
+        <span class="cover-prop-lbl">уровень</span>
+      </div>
+      <div class="cover-prop-sep"></div>
+      <div class="cover-prop">
+        <span class="cover-prop-val">Без сезона</span>
+        <span class="cover-prop-lbl">время года</span>
+      </div>
+    </div>
+  </div>
+  <div class="cover-bottom">
+    <span class="cover-hotel">Ваш отель · Банный комплекс</span>
+    <span class="cover-page-num">1</span>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- СТРАНИЦА 2: ИСТОРИЯ                       -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page" style="background:var(--cream)">
+  <div class="story-header">
+    <span class="story-chapter">История · Традиция · Смысл</span>
+    <span class="story-page-num">2</span>
+  </div>
+  <div class="story-body">
+    <div class="story-section-title">Солнце в ладонях</div>
+    <div class="story-section-italic">Почему мёд и пар созданы друг для друга</div>
+
+    <p class="story-p"><span class="dropcap">М</span>ёд знали как лекарство задолго до того, как появились аптеки. Египтяне смешивали его с маслами и натирали тело перед омовением. Греческие атлеты использовали медовые компрессы после состязаний. Русские знахарки добавляли его в баню — и это было не роскошью, а частью обычного ухода за собой, доступного каждому, у кого была пасека.</p>
+
+    <p class="story-p">Секрет прост: распаренная кожа открывается. Поры расширяются, верхний слой смягчается, тело становится восприимчивым. Именно в этот момент мёд работает иначе, чем в обычных условиях. Его ферменты, аминокислоты и витамины проникают туда, куда при нормальной температуре путь закрыт.</p>
+
+    <div class="story-pull-quote">
+      <p>«Мёд лечит раны, питает душу<br>и делает кожу такой, какой она была<br>в детстве — до всего.»</p>
+      <cite>— Авиценна, «Канон врачебной науки», XI век</cite>
+    </div>
+
+    <p class="story-p">Но есть в медовом прогреве нечто, что не объяснить химическим составом. Это — тактильность. Банщик наносит мёд на тело ладонями, прилипает к коже и медленно отрывает руки. Этот ритм — прилипание и отпускание — создаёт ощущение, которое одни называют вакуумным массажем, другие — просто говорят: «это ни на что не похоже».</p>
+
+    <div class="ornament">· · ·</div>
+
+    <p class="story-p">Мёд на распаренной коже темнеет. Становится серым, коричневым — почти чёрным. Это пугает тех, кто видит впервые. Но именно так выглядит настоящая работа: вместе с мёдом уходят отмершие клетки, загрязнения и то, что кожа копила месяцами. После смывания она другая — гладкая, светлая, живая. Как будто обновлённая.</p>
+
+    <p class="story-p">Медовый прогрев — это ритуал, в котором соединяются три древних начала: огонь парной, дар пчелы и руки человека. Это не процедура. Это разговор тела с природой — на языке, который старше любых слов.</p>
+  </div>
+  <div class="story-footer">
+    <span class="footer-series">Медовый прогрев · Книга ритуалов</span>
+    <span class="story-page-num">2</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- СТРАНИЦА 3: ОЩУЩЕНИЯ                      -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page">
+<div class="feel-page">
+  <div class="feel-page-header">
+    <div class="feel-page-chapter">Девяносто минут</div>
+    <div class="feel-page-title">Что вы <em>почувствуете</em></div>
+  </div>
+  <div class="feel-body">
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot">1</div>
+        <div class="timeline-time">0–20 минут · Глубокий прогрев</div>
+        <div class="timeline-title">Тело готовится принять мёд</div>
+        <div class="timeline-desc">Первый заход без мёда — самый важный. Парная нагрета до 80–85°C, и тело медленно открывается. Поры расширяются. Кожа становится мягкой и влажной, как глина перед лепкой. Банщик наблюдает — он даст сигнал, когда тело готово. Торопиться некуда.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">2</div>
+        <div class="timeline-time">20–25 минут · Выход и подготовка</div>
+        <div class="timeline-title">Тёплый выдох</div>
+        <div class="timeline-desc">Вас ополаскивают тёплой водой — не холодной, чтобы не закрыть поры. Промокают полотенцем мягко. Банщик нагревает мёд в ладонях — он должен быть живым, тёплым, почти как кожа. Этот момент тишины — часть ритуала.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">3</div>
+        <div class="timeline-time">25–50 минут · Медовый массаж</div>
+        <div class="timeline-title">Прилипание и отпускание</div>
+        <div class="timeline-desc">Мёд наносится на спину. Ладони прилипают к коже и медленно отрываются — вертикально, с характерным звуком. Первые несколько раз — непривычно. Потом ритм захватывает. Это не больно, хотя интенсивно. Мёд темнеет прямо на глазах — из янтарного становится серым. Это не испорченный мёд. Это кожа освобождается.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">4</div>
+        <div class="timeline-time">50–60 минут · Смывание и масло</div>
+        <div class="timeline-title">Кожа как после дождя</div>
+        <div class="timeline-desc">Тёплая вода смывает мёд медленно и полностью. Ощущение, когда вода касается чистой кожи после массажа — особенное. Потом — несколько капель миндального масла. Оно впитывается сразу, будто кожа ждала именно этого.</div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">5</div>
+        <div class="timeline-time">60–90 минут · Отдых и чай</div>
+        <div class="timeline-title">Сладкое послевкусие</div>
+        <div class="timeline-desc">Вас укутывают в простыню. Подают имбирный чай с мёдом и лимоном — горячий, пряный. Кожа ещё тёплая. Тело тяжёлое и лёгкое одновременно. Хочется просто лежать и ничего не думать. Это и есть цель ритуала.</div>
+      </div>
+
+    </div>
+
+    <div class="feel-aside">
+      <div class="feel-aside-title">После ритуала вы заметите</div>
+      <div class="feel-aside-grid">
+        <div class="feel-aside-item"><span class="feel-aside-icon">✦</span><span class="feel-aside-text">Кожа гладкая — как бархат под пальцами</span></div>
+        <div class="feel-aside-item"><span class="feel-aside-icon">✦</span><span class="feel-aside-text">Цвет лица светлее — пигментация менее заметна</span></div>
+        <div class="feel-aside-item"><span class="feel-aside-icon">✦</span><span class="feel-aside-text">Тело расслаблено глубже, чем после массажа</span></div>
+        <div class="feel-aside-item"><span class="feel-aside-icon">✦</span><span class="feel-aside-text">Аромат мёда остаётся с вами ещё несколько часов</span></div>
+      </div>
+    </div>
+
+  </div>
+  <div class="story-footer">
+    <span class="footer-series">Медовый прогрев · Книга ритуалов</span>
+    <span class="story-page-num">3</span>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- СТРАНИЦА 4: ПОЛЬЗА + ПРИГЛАШЕНИЕ          -->
+<!-- ══════════════════════════════════════════ -->
+<div class="page">
+<div class="benefit-page">
+  <div class="benefit-header">
+    <span class="story-chapter">Состав · Польза · Приглашение</span>
+    <span class="story-page-num">4</span>
+  </div>
+  <div class="benefit-body">
+
+    <p class="benefit-intro">
+      «В мёде больше 180 биологически активных веществ.<br>
+      В распаренной коже — открытые двери для каждого из них.»
+    </p>
+
+    <div class="allergy-note">
+      <span class="allergy-note-icon">⚠</span>
+      <div>
+        <div class="allergy-note-title">Перед ритуалом важно знать</div>
+        <div class="allergy-note-text">Медовый прогрев противопоказан при аллергии на мёд и продукты пчеловодства. Если вы не уверены — банщик сделает тест на запястье перед началом. Это занимает две минуты и снимает все сомнения.</div>
+      </div>
+    </div>
+
+    <div class="benefit-grid">
+      <div class="benefit-card">
+        <div class="benefit-card-icon">✨</div>
+        <div class="benefit-card-title">Обновление кожи</div>
+        <div class="benefit-card-text">Ферменты мёда расщепляют ороговевший слой. Уходят загрязнения, которые не берёт обычный душ. Эффект как после профессионального пилинга.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-card-icon">💛</div>
+        <div class="benefit-card-title">Питание изнутри</div>
+        <div class="benefit-card-text">Аминокислоты и витамины группы B проникают в открытые поры. Кожа получает питание, которое снаружи получить невозможно.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-card-icon">🩹</div>
+        <div class="benefit-card-title">Антибактериальный эффект</div>
+        <div class="benefit-card-text">Природные антиоксиданты мёда снижают воспаление. Акне, покраснения и раздражения уменьшаются уже после первой сессии.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-card-icon">🫀</div>
+        <div class="benefit-card-title">Вакуумный дренаж</div>
+        <div class="benefit-card-text">Техника прилипания создаёт вакуум у поверхности кожи. Лимфа ускоряется. Токсины выходят. Отёчность снижается.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-card-icon">🌸</div>
+        <div class="benefit-card-title">Упругость</div>
+        <div class="benefit-card-text">Мёд стимулирует синтез коллагена. После регулярных сессий — раз в 3–4 недели — кожа становится заметно более плотной.</div>
+      </div>
+      <div class="benefit-card">
+        <div class="benefit-card-icon">☀️</div>
+        <div class="benefit-card-title">Сияние</div>
+        <div class="benefit-card-text">Флавоноиды выравнивают тон кожи. Именно это гости называют словом «светится» — это не метафора, это биохимия мёда.</div>
+      </div>
+    </div>
+
+    <div class="benefit-poem">
+      <p>
+        Мёд тёмный. Он знает всё,<br>
+        что ты хотел бы забыть.<br>
+        Он берёт это с собой<br>
+        и уходит тёплой водой.<br>
+        Ты остаёшься — чистым.
+      </p>
+      <cite>— из банного дневника гостя, 2024</cite>
+    </div>
+
+    <div class="invitation">
+      <div class="invitation-title">Записаться на ритуал</div>
+      <div class="invitation-subtitle">Медовый прогрев ждёт вас</div>
+      <div class="invitation-details">
+        <div class="inv-detail">
+          <span class="inv-detail-val">90 мин</span>
+          <span class="inv-detail-lbl">продолжительность</span>
+        </div>
+        <div class="inv-sep"></div>
+        <div class="inv-detail">
+          <span class="inv-detail-val">Круглый год</span>
+          <span class="inv-detail-lbl">сезонность</span>
+        </div>
+        <div class="inv-sep"></div>
+        <div class="inv-detail">
+          <span class="inv-detail-val">Без опыта</span>
+          <span class="inv-detail-lbl">требования</span>
+        </div>
+      </div>
+      <div class="invitation-cta">
+        Спросите на ресепшн или у банщика.<br>
+        <strong>Мы подберём время прямо сейчас.</strong>
+      </div>
+    </div>
+
+  </div>
+  <div class="story-footer">
+    <span class="footer-series">Медовый прогрев · Книга ритуалов</span>
+    <span class="story-page-num">4</span>
+  </div>
+</div>
+</div>
+
+</div><!-- /book -->
+</body>
+</html>
